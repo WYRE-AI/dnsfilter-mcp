@@ -49,7 +49,10 @@ describe('countToolInputElements', () => {
 
   it('builds the McpServer-compatible error result', () => {
     expect(toolInputTooLargeResult()).toEqual({
-      content: [{ type: 'text', text: 'Tool input exceeds the maximum of 10000 elements' }],
+      content: [{
+        type: 'text',
+        text: 'Tool input exceeds the limit of 10000 array items and object keys combined across all nesting levels. Remove array items or object keys and try again.',
+      }],
       isError: true,
     });
   });
@@ -221,7 +224,8 @@ describe('HTTP request limits', () => {
     expect(res.status).toBe(200);
     const result = JSON.parse(res.body).result;
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toContain('maximum of 10000 elements');
+    expect(result.content[0].text).toContain('10000 array items and object keys combined across all nesting levels');
+    expect(result.content[0].text).toContain('Remove array items or object keys and try again.');
     expect(result.content[0].text).not.toContain('dnsfilter_list_block_pages');
     expect(dispatch).not.toHaveBeenCalled();
   });
